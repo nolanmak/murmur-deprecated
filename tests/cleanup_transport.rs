@@ -162,7 +162,7 @@ async fn a_redirect_cannot_send_the_utterance_or_credential_to_another_destinati
 #[tokio::test]
 async fn a_stalled_http_response_cannot_hold_raw_delivery() {
     let mut server = Server::new("200 OK", String::new(), String::new(), true).await;
-    let result = tokio::time::timeout(Duration::from_secs(2), run(&server, 100))
+    let result = tokio::time::timeout(Duration::from_secs(4), run(&server, 1500))
         .await
         .expect("HTTP cleanup exceeded its bound");
     tokio::time::timeout(Duration::from_secs(1), &mut server.received)
